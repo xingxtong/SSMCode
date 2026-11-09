@@ -1,3 +1,5 @@
 spring:
   application:
     name: spring-01-ioc
+  profiles:
+    active: dev
