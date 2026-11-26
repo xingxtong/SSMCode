@@ -11,7 +11,9 @@ public class DynamicProxy {
                 t.getClass().getInterfaces(),
                 (proxy, method, args) ->{
                     System.out.println("动态代理启动成功");
+                    System.out.println("方法："+method.getName()+" 启动，参数为："+args.toString());
                     Object invoke = method.invoke(t, args);
+                    System.out.println("方法："+method.getName()+" 结束");
                     return invoke;
                 }
         );

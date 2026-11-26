@@ -30,6 +30,6 @@ public class InteImpl implements Inte {
 
     @Override
     public int sub(int k, int j) {
-        return 0;
+        return k/j;
     }
 }

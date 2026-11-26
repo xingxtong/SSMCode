@@ -1,3 +1,5 @@
 spring:
   application:
     name: spring-02-aop
+  main:
+    allow-circular-references: true   #这个是允许Spring进行循环引用
