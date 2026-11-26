@@ -2,6 +2,7 @@ spring:
   application:
     name: spring-03-tx
   datasource:
-    url: "jdbc:postgresql//localhost:25432/ssm"
-    username: "xtSSM"
+    url: jdbc:postgresql://localhost:25432/ssm1
+    username: ssm
     password: "test123"
+#    driver-class-name: org.postgresql.Driver
