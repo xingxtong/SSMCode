@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: spring-03-tx
+  datasource:
+    url: "jdbc:postgresql//localhost:25432/ssm"
+    username: "xtSSM"
+    password: "test123"
