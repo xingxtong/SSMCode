@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.TransactionManager;
 
 import javax.sql.DataSource;
 import java.math.BigDecimal;
@@ -26,6 +27,15 @@ class Spring03TxApplicationTests {
     JdbcTemplate jdbcTemplate;
     @Autowired
     BookDao bookDao;
+
+    @Autowired
+    TransactionManager tM;
+
+    @Test
+    void testTransaction(){
+        System.out.println(tM);
+        System.out.println(tM.getClass());
+    }
 
     @Test
     void testAdd(){

@@ -5,8 +5,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 
 @Component
@@ -16,10 +17,10 @@ public class BookDao {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
-    public Book getBookById(Integer id){
+    public Book getBookById(Integer id) {
 
         //1.定义查询sql
-        String sql="SELECT * FROM saler1.book WHERE id=?";
+        String sql = "SELECT * FROM saler1.book WHERE id=?";
 
         /**
          * 1.传入查询SQL
@@ -33,9 +34,27 @@ public class BookDao {
     }
 
     //新增一个图书
-    public int addBook(Book book){
-        String sql="INSERT INTO saler1.book (book_name,price,stock) VALUES (?,?,?)";
+    public int addBook(Book book) {
+        String sql = "INSERT INTO saler1.book (book_name,price,stock) VALUES (?,?,?)";
         //jdbcTemplate里的插入要用update
-        return jdbcTemplate.update(sql,book.getBookName(),book.getPrice(),book.getStock());
+        return jdbcTemplate.update(sql, book.getBookName(), book.getPrice(), book.getStock());
     }
+
+    //按照ID修改图书库存
+    public int updateStockById(int id, int num) {
+        String sql = "UPDATE saler1.book SET stock=stock-? WHERE id=?";
+        return jdbcTemplate.update(sql, num, id);
+    }
+
+    public int dropBookById(int id) {
+        String sql = "DELETE FROM saler1.book WHERE id=?";
+        return jdbcTemplate.update(sql, id);
+    }
+
+    @Transactional()
+    public int getBookPrice(int id){
+
+    }
+
+
 }
